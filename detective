@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Отдел №042 — детектив-тренажёр по мошенничеству</title>
+  <meta name="description" content="Учебный проект: мини-игра-детектив. 7 заявлений — 5 скамов и 2 настоящих. Находите улики, определяйте схемы, учитесь отличать." />
+  <meta name="theme-color" content="#E8E0CE" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23E8E0CE'/%3E%3Crect x='8' y='8' width='48' height='48' fill='none' stroke='%231A1815' stroke-width='3'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='24' font-weight='bold' text-anchor='middle' fill='%23B8342A'%3E042%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" /><meta property="og:locale" content="ru_RU" />
+  <meta property="og:title" content="Отдел №042 — детектив-тренажёр" />
+  <meta property="og:description" content="7 заявлений. 5 скамов, 2 настоящих. Разберите каждое." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            page: 'var(--bg)',
+            paper: 'var(--surface)',
+            'paper-2': 'var(--surface-2)',
+            'paper-dark': 'var(--paper-dark)',
+            ink: 'var(--ink)',
+            'ink-soft': 'var(--ink-soft)',
+            muted: 'var(--muted)',
+            red: 'var(--red)',
+            'red-soft': 'var(--red-soft)',
+            green: 'var(--green)',
+            amber: 'var(--amber)',
+            border: 'var(--border)'
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            body: ['"Golos Text"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          },
+          maxWidth: { shell: '80rem' }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ===== ТЕМЫ ===== */
+    :root {
+      --bg: #E8E0CE; --surface: #F2ECDD; --surface-2: #F8F3E5;
+      --paper-dark: #D9CFB8; --ink: #1A1815; --ink-soft: #4A453D; --muted: #6B6459;
+      --red: #B8342A; --red-soft: #D4756A; --green: #3A6B4D; --amber: #B8852A;
+      --border: #C9BFA8; --border-soft: rgba(201,191,168,0.6);
+      --surface-95: rgba(242,236,221,0.95);
+      --stamp-bg: rgba(242,236,221,0.55);
+      --hl: rgba(184,52,42,0.08); --hl-active: rgba(184,52,42,0.2);
+      --overlay: rgba(26,24,21,0.75);
+      --red-bg-soft: rgba(184,52,42,0.06);
+      --green-bg-soft: rgba(58,107,77,0.08);
+      color-scheme: light;
+    }
+    [data-theme="dark"] {
+      --bg: #14110F; --surface: #1F1B17; --surface-2: #262119;
+      --paper-dark: #2A2620; --ink: #E8E0CE; --ink-soft: #C9BFA8; --muted: #8B8378;
+      --red: #D94A35; --red-soft: #E07060; --green: #6BA67F; --amber: #D4A94A;
+      --border: #3A342C; --border-soft: rgba(58,52,44,0.6);
+      --surface-95: rgba(31,27,23,0.95);
+      --stamp-bg: rgba(31,27,23,0.6);
+      --hl: rgba(217,74,53,0.12); --hl-active: rgba(217,74,53,0.25);
+      --overlay: rgba(0,0,0,0.8);
+      --red-bg-soft: rgba(217,74,53,0.1);
+      --green-bg-soft: rgba(107,166,127,0.12);
+      color-scheme: dark;
+    }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    [id] { scroll-margin-top: 88px; }
+    ::selection { background: var(--red); color: var(--surface); }
+    details summary::-webkit-details-marker { display: none; }
+    details summary { list-style: none; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse at center, transparent 55%, rgba(107,100,89,0.09) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+      background-attachment: fixed;
+      color: var(--ink);
+      transition: background-color .35s ease, color .35s ease;
+    }
+
+    .skip {
+      position: absolute; left: -9999px; top: 0; z-index: 100;
+      padding: 12px 16px; background: var(--ink); color: var(--surface);
+      font-family: 'JetBrains Mono', monospace; font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.15em;
+    }
+    .skip:focus { left: 12px; top: 12px; }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      background-color: var(--surface-95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color .35s ease, border-color .35s ease;
+    }
+
+    /* ===== КОМПОНЕНТЫ ===== */
+    .stamp {
+      display: inline-block; padding: 6px 14px;
+      border: 2px solid var(--red); color: var(--red);
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.2em;
+      transform: rotate(-4deg); opacity: 0.92;
+      background: var(--stamp-bg); white-space: nowrap;
+    }
+    .stamp-ink { border-color: var(--ink); color: var(--ink); }
+    .stamp-amber { border-color: var(--amber); color: var(--amber); }
+    .stamp-green { border-color: var(--green); color: var(--green); }
+
+    .chapter {
+      display: flex; align-items: center; gap: 14px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.18em; color: var(--muted);
+    }
+    .chapter::before { content: ""; width: 24px; height: 1px; background: var(--red); }
+
+    .h-section {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.02;
+      letter-spacing: -0.02em; font-weight: 900; color: var(--ink);
+    }
+
+    .page {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 0.5rem;
+      box-shadow: 0 1px 0 var(--border), 0 8px 24px -18px rgba(0,0,0,0.4);
+      transition: box-shadow .3s ease, border-color .3s ease, background-color .35s ease;
+    }
+    .page:hover { border-color: var(--red); }
+
+    .stack { position: relative; }
+    .stack::before, .stack::after {
+      content: ""; position: absolute; inset: 0;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 0.5rem;
+      z-index: -1;
+    }
+    .stack::before { transform: rotate(-1.2deg) translate(6px, 4px); }
+    .stack::after  { transform: rotate(0.8deg) translate(-4px, 2px); }
+
+    /* ===== ДЕЛО ===== */
+    .case-file { position: relative; }
+    .case-top {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; flex-wrap: wrap; padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .case-num {
+      font-family: 'JetBrains Mono', monospace; font-weight: 700;
+      font-size: 12px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--ink);
+    }
+    .case-status {
+      display: inline-block; margin-left: 10px; padding: 2px 8px; border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.15em;
+      border: 1px solid var(--amber); color: var(--amber);
+    }
+    .case-status.status-done { border-color: var(--green); color: var(--green); }
+    .case-status.status-error { border-color: var(--red); color: var(--red); }
+    .case-date {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px;
+      color: var(--muted); letter-spacing: 0.05em;
+    }
+    .case-meta {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    }
+    .case-meta dt { text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); }
+    .case-meta dd { margin-top: 3px; color: var(--ink); font-weight: 500; font-size: 11px; }
+
+    details.case-collapse > summary {
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 4px;
+    }
+    details.case-collapse > summary .toggle {
+      font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700;
+      color: var(--red); line-height: 1; transition: transform .25s ease; flex-shrink: 0;
+    }
+    details.case-collapse[open] > summary .toggle { transform: rotate(45deg); }
+    details.case-collapse > summary h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.25rem, 3vw, 1.75rem); font-weight: 900;
+      line-height: 1.1; color: var(--ink);
+    }
+    details.case-collapse[open] > summary { margin-bottom: 16px; }
+
+    .case-body { padding-top: 16px; }
+    .case-statement { padding: 0 0 16px; border-bottom: 1px solid var(--border); }
+    .case-statement blockquote {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 17px; line-height: 1.55; color: var(--ink);
+      position: relative; padding-left: 16px; margin-top: 12px;
+    }
+    .case-statement blockquote::before {
+      content: "«"; position: absolute; left: -6px; top: -12px;
+      font-size: 44px; color: var(--red); font-family: 'Playfair Display', Georgia, serif; line-height: 1;
+    }
+
+    mark.ev {
+      background: transparent; color: var(--red);
+      border-bottom: 1.5px solid var(--red); padding: 0 3px;
+      position: relative; font-weight: 600;
+    }
+    mark.ev::after {
+      content: attr(data-n); position: absolute; top: -1.25em; right: -0.35em;
+      font-size: 8px; font-family: 'JetBrains Mono', monospace; font-weight: 700;
+      color: var(--red); background: var(--surface); padding: 0 3px;
+      border: 1px solid var(--red); border-radius: 2px; line-height: 1.5; letter-spacing: 0.05em;
+    }
+
+    .case-evidence { padding: 16px 0; border-bottom: 1px solid var(--border); }
+    .evidence-item {
+      border: 1px solid var(--border); border-radius: 0.4rem;
+      margin-top: 8px; background: var(--surface-2); transition: border-color .2s ease;
+    }
+    .evidence-item[open] { border-color: var(--red); }
+    .evidence-item summary {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; cursor: pointer;
+      font-size: 13px; line-height: 1.4; color: var(--ink); font-weight: 500;
+    }
+    .evidence-item summary .ev-num {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+      color: var(--red); padding: 1px 5px; border: 1px solid var(--red);
+      border-radius: 2px; flex-shrink: 0;
+    }
+    .evidence-item summary .ev-title { flex: 1; }
+    .evidence-item summary .ev-toggle {
+      font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700;
+      color: var(--red); line-height: 1; transition: transform .25s ease;
+    }
+    .evidence-item[open] summary .ev-toggle { transform: rotate(45deg); }
+    .evidence-item .ev-detail {
+      padding: 10px 12px 12px; font-size: 13px; line-height: 1.55; color: var(--ink-soft);
+      border-top: 1px dashed var(--border); margin-top: 4px;
+    }
+    .ev-red-badge, .ev-clean-badge {
+      display: inline-block; margin-top: 8px; padding: 2px 8px; border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.15em;
+    }
+    .ev-red-badge { border: 1px solid var(--red); color: var(--red); }
+    .ev-clean-badge { border: 1px solid var(--green); color: var(--green); }
+
+    .case-message { padding: 16px 0; border-bottom: 1px solid var(--border); }
+    .m-text {
+      margin-top: 12px; padding: 14px 16px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 0.4rem;
+      font-size: 14px; line-height: 1.65; color: var(--ink);
+    }
+    mark.m-flag {
+      background: var(--hl); color: var(--red);
+      border-bottom: 1.5px dashed var(--red); padding: 0 3px;
+      cursor: pointer; font-weight: 600; position: relative; transition: background .15s ease;
+    }
+    mark.m-flag:hover, mark.m-flag.active { background: var(--hl-active); }
+    mark.m-flag::after {
+      content: attr(data-n); font-family: 'JetBrains Mono', monospace;
+      font-size: 8px; font-weight: 700; color: var(--red);
+      margin-left: 3px; vertical-align: super;
+    }
+    .m-reasons { margin-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+    .m-reasons li {
+      display: flex; gap: 8px; align-items: baseline;
+      font-size: 12px; line-height: 1.45; color: var(--ink-soft);
+      padding: 4px 8px; border-radius: 4px; transition: background .15s ease;
+    }
+    .m-reasons li.active { background: var(--hl); color: var(--ink); }
+    .m-reasons .m-num {
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700;
+      color: var(--red); flex-shrink: 0;
+    }
+
+    .case-decision { padding: 16px 0; border-bottom: 1px solid var(--border); }
+    .decision-buttons, .scheme-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .decision-btn, .scheme-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 14px 28px; border-radius: 0.4rem;
+      border: 2px solid var(--ink); background: var(--surface); color: var(--ink);
+      font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.12em; cursor: pointer;
+      transition: all .15s ease; min-height: 48px;
+    }
+    .decision-btn:hover:not(:disabled), .scheme-btn:hover:not(:disabled) {
+      background: var(--ink); color: var(--surface);
+    }
+    .decision-btn:disabled, .scheme-btn:disabled { cursor: default; opacity: 0.95; }
+    .decision-btn.correct, .scheme-btn.correct {
+      border-color: var(--green); background: var(--green-bg-soft); color: var(--green);
+    }
+    .decision-btn.wrong, .scheme-btn.wrong {
+      border-color: var(--red); background: var(--hl); color: var(--red);
+    }
+    .scheme-btn { padding: 10px 16px; font-size: 11px; min-height: 40px; }
+
+    .case-verdict { padding: 16px 0 0; }
+    .verdict-content {
+      background: var(--red-bg-soft); border: 1px solid var(--red);
+      border-radius: 0.4rem; padding: 16px 18px;
+    }
+    .verdict-content.is-ok { background: var(--green-bg-soft); border-color: var(--green); }
+    .feedback-ok, .feedback-err {
+      display: flex; align-items: center; gap: 8px;
+      padding-bottom: 10px; margin-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.15em;
+    }
+    .feedback-ok { color: var(--green); }
+    .feedback-err { color: var(--red); }
+    .verdict-scheme-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px; font-weight: 900; color: var(--ink); line-height: 1.15;
+    }
+    .verdict-scheme-sub {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      text-transform: uppercase; letter-spacing: 0.18em; color: var(--red); margin-top: 4px;
+    }
+    .verdict-scheme-sub.is-ok { color: var(--green); }
+    .verdict-text { margin-top: 12px; font-size: 13px; line-height: 1.6; color: var(--ink-soft); }
+    .verdict-rec {
+      margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);
+      font-size: 13px; line-height: 1.6; color: var(--ink-soft);
+    }
+
+    /* ===== ПРОГРЕСС / СЧЁТ ===== */
+    .progress-counter {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 10px 16px; border: 1px solid var(--ink); border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.15em; color: var(--ink); background: var(--surface);
+    }
+    .progress-counter .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--red);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+    .progress-counter.is-done .dot { background: var(--green); animation: none; }
+
+    .score-block { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 16px; }
+    .score-item { padding: 12px 14px; border: 1px solid var(--border); border-radius: 0.4rem; background: var(--surface); }
+    .score-item dt {
+      font-family: 'JetBrains Mono', monospace; font-size: 9px;
+      text-transform: uppercase; letter-spacing: 0.18em; color: var(--muted);
+    }
+    .score-item dd {
+      margin-top: 4px; font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px; font-weight: 900; color: var(--ink);
+    }
+    .score-item dd.is-ok { color: var(--green); }
+
+    /* ===== КНОПКИ / ПОЛЯ ===== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 0.35rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.14em; cursor: pointer;
+      transition: transform .15s ease, background .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .btn-red { background: var(--ink); color: var(--surface); border: 1px solid var(--ink); }
+    .btn-red:hover { background: var(--red); border-color: var(--red); color: var(--surface); }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+    .btn-ghost:hover { background: var(--ink); color: var(--surface); }
+
+    .input, .textarea {
+      width: 100%; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 0.35rem;
+      padding: 12px 14px; color: var(--ink);
+      font-family: 'Golos Text', sans-serif; font-size: 15px; line-height: 1.55;
+      outline: none; transition: border-color .2s ease, background .2s ease;
+    }
+    .textarea { resize: vertical; min-height: 130px; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+    .input::placeholder, .textarea::placeholder { color: var(--muted); opacity: 0.7; }
+    .input:focus, .textarea:focus { border-color: var(--red); background: var(--surface-2); }
+
+    mark.flag { background: transparent; color: var(--red); border-bottom: 2px solid var(--red); padding: 0 2px; font-weight: 600; }
+
+    .quiz-opt {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 18px; border-radius: 0.35rem;
+      border: 1px solid var(--ink); background: var(--surface); color: var(--ink);
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.12em; cursor: pointer;
+      transition: all .15s ease;
+    }
+    .quiz-opt:hover { background: var(--ink); color: var(--surface); }
+    .quiz-opt.correct { border-color: var(--green); color: var(--green); background: var(--green-bg-soft); }
+    .quiz-opt.wrong { border-color: var(--red); color: var(--red); background: var(--hl); text-decoration: line-through; }
+    .quiz-opt:disabled { cursor: default; }
+
+    .nav-link { position: relative; padding-bottom: 4px; }
+    .nav-link::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -2px;
+      height: 1px; background: var(--red);
+      transform: scaleX(0); transform-origin: left; transition: transform .3s ease;
+    }
+    .nav-link:hover::after, .nav-link:focus-visible::after { transform: scaleX(1); }
+
+    :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+
+    [data-reveal] { opacity: 0; transform: translateY(12px); transition: opacity .55s ease, transform .55s ease; }
+    [data-reveal].is-in { opacity: 1; transform: none; }
+
+    /* ===== ТЕМА-ТУМБЛЕР ===== */
+    .theme-toggle {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: 0.35rem;
+      border: 1px solid var(--border); background: transparent; color: var(--ink);
+      cursor: pointer; transition: all .2s ease; font-size: 18px;
+    }
+    .theme-toggle:hover { border-color: var(--ink); background: var(--surface); }
+    .icon-sun, .icon-moon { display: inline-block; }
+    [data-theme="light"] .icon-sun { display: none; }
+    [data-theme="dark"] .icon-moon { display: none; }
+
+    /* ===== ИНДЕКС ДЕЛ ===== */
+    .case-index {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+      gap: 8px; margin-bottom: 24px;
+    }
+    .case-tab {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 6px; padding: 12px 8px;
+      border: 1px solid var(--border); border-radius: 0.4rem;
+      background: var(--surface); color: var(--ink); cursor: pointer;
+      transition: all .2s ease; min-height: 68px;
+    }
+    .case-tab:hover { border-color: var(--red); transform: translateY(-2px); }
+    .case-tab-num {
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+    .case-tab-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--amber); transition: background .3s ease;
+    }
+    .case-tab-dot.is-done { background: var(--green); }
+    .case-tab-dot.is-error { background: var(--red); }
+
+    /* ===== НАСТРОЙКИ ===== */
+    .settings-panel {
+      position: fixed; inset: 0; z-index: 80;
+      pointer-events: none;
+    }
+    .settings-panel.is-open { pointer-events: auto; }
+    .settings-backdrop {
+      position: absolute; inset: 0;
+      background: var(--overlay);
+      opacity: 0; transition: opacity .3s ease;
+    }
+    .settings-panel.is-open .settings-backdrop { opacity: 1; }
+    .settings-content {
+      position: absolute; right: 0; top: 0; bottom: 0;
+      width: min(360px, 90vw);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      transform: translateX(100%);
+      transition: transform .35s cubic-bezier(.2,.7,.2,1);
+      display: flex; flex-direction: column;
+      box-shadow: -8px 0 30px -10px rgba(0,0,0,0.4);
+    }
+    .settings-panel.is-open .settings-content { transform: translateX(0); }
+    .settings-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 22px; border-bottom: 1px solid var(--border);
+    }
+    .settings-header h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px; font-weight: 900; color: var(--ink);
+    }
+    .settings-close {
+      width: 36px; height: 36px; border-radius: 0.35rem;
+      border: 1px solid var(--border); background: transparent;
+      color: var(--ink); cursor: pointer; font-size: 20px; line-height: 1;
+      transition: all .2s ease;
+    }
+    .settings-close:hover { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+    .settings-body { padding: 22px; overflow-y: auto; flex: 1; }
+    .settings-group { margin-bottom: 26px; }
+    .settings-group:last-child { margin-bottom: 0; }
+    .settings-group legend {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.18em; color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .settings-options { display: flex; flex-direction: column; gap: 6px; }
+    .settings-option {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 10px 14px;
+      border: 1px solid var(--border); border-radius: 0.4rem;
+      background: var(--surface); color: var(--ink);
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      cursor: pointer; transition: all .2s ease;
+      text-align: left; width: 100%;
+    }
+    .settings-option:hover { border-color: var(--ink); }
+    .settings-option.is-active {
+      border-color: var(--red); background: var(--hl); color: var(--red);
+    }
+    .settings-option .check {
+      width: 16px; height: 16px; border-radius: 50%;
+      border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: all .2s ease;
+    }
+    .settings-option.is-active .check { border-color: var(--red); background: var(--red); }
+    .settings-option.is-active .check::after { content: "✓"; color: var(--surface); font-size: 10px; }
+
+    /* ===== ТУР ===== */
+    .tour-card {
+      position: fixed; bottom: 20px; right: 20px;
+      width: min(360px, calc(100vw - 40px));
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      border-radius: 0.5rem;
+      box-shadow: 0 12px 40px -10px rgba(0,0,0,0.5);
+      z-index: 70;
+      padding: 18px 20px;
+      animation: tour-in .4s cubic-bezier(.2,.7,.2,1);
+    }
+    @keyframes tour-in {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: none; }
+    }
+    .tour-step {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.18em; color: var(--red);
+    }
+    .tour-title {
+      margin-top: 8px; font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px; font-weight: 900; color: var(--ink); line-height: 1.15;
+    }
+    .tour-text { margin-top: 8px; font-size: 13px; line-height: 1.55; color: var(--ink-soft); }
+    .tour-actions { display: flex; gap: 8px; margin-top: 16px; }
+    .tour-actions button {
+      flex: 1; padding: 10px 14px; border-radius: 0.35rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em; cursor: pointer;
+      transition: all .15s ease; border: 1px solid var(--ink);
+      background: transparent; color: var(--ink);
+    }
+    .tour-actions button:hover { background: var(--ink); color: var(--surface); }
+    .tour-actions button.primary { background: var(--ink); color: var(--surface); }
+    .tour-actions button.primary:hover { background: var(--red); border-color: var(--red); }
+
+    /* ===== ФУТЕР / АТМОСФЕРА ===== */
+    .border-soft { border-color: var(--border-soft); }
+    .border-ink-soft { border-color: color-mix(in srgb, var(--ink) 20%, transparent); }
+
+    @media (max-width: 500px) {
+      .decision-btn { flex: 1 1 100%; }
+      .scheme-btn { flex: 1 1 calc(50% - 5px); }
+      .tour-card { bottom: 12px; right: 12px; left: 12px; width: auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+      }
+      [data-reveal] { opacity: 1 !important; transform: none !important; }
+      .progress-counter .dot { animation: none; }
+    }
+  </style>
+</head>
+
+<body class="font-body antialiased">
+
+  <a href="#main" class="skip">К содержанию</a>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header sticky top-0 z-50">
+    <div class="mx-auto flex max-w-shell items-center justify-between gap-3 px-5 py-3.5 md:px-8">
+      <a href="#top" class="flex items-baseline gap-3" aria-label="Отдел №042 — наверх">
+        <span class="font-display text-lg font-black tracking-tight text-ink">Отдел<span class="text-red"> №042</span></span>
+        <span class="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-muted sm:inline">детектив-тренажёр</span>
+      </a>
+
+      <nav class="hidden lg:block" aria-label="Основная навигация">
+        <ul class="flex items-center gap-6 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-ink-soft">
+          <li><a href="#briefing" class="nav-link hover:text-red transition-colors">Брифинг</a></li>
+          <li><a href="#cases" class="nav-link hover:text-red transition-colors">Дела</a></li>
+          <li><a href="#scanner" class="nav-link hover:text-red transition-colors">Экспертиза</a></li>
+          <li><a href="#quiz" class="nav-link hover:text-red transition-colors">Аттестация</a></li>
+          <li><a href="#about" class="nav-link hover:text-red transition-colors">О проекте</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" type="button" class="theme-toggle" aria-label="Переключить тему" title="Светлая / тёмная тема">
+          <span class="icon-sun" aria-hidden="true">☀</span>
+          <span class="icon-moon" aria-hidden="true">☾</span>
+        </button>
+        <button id="settingsBtn" type="button"
+                class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-ink hover:border-ink transition-colors"
+                aria-label="Настройки" title="Настройки">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+        <a href="#cases" class="btn btn-red hidden sm:inline-flex">К делам</a>
+        <button id="menuBtn" type="button"
+                class="inline-flex items-center justify-center rounded-md border border-ink px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-ink lg:hidden"
+                aria-expanded="false" aria-controls="mobileNav">Меню</button>
+      </div>
+    </div>
+
+    <div id="mobileNav" hidden class="border-t border-border bg-paper px-5 pb-5 pt-2 lg:hidden">
+      <ul class="flex flex-col font-display text-lg">
+        <li><a class="block border-b border-soft py-3.5 text-ink" href="#briefing">Брифинг</a></li>
+        <li><a class="block border-b border-soft py-3.5 text-ink" href="#cases">Дела</a></li>
+        <li><a class="block border-b border-soft py-3.5 text-ink" href="#scanner">Экспертиза</a></li>
+        <li><a class="block border-b border-soft py-3.5 text-ink" href="#quiz">Аттестация</a></li>
+        <li><a class="block py-3.5 text-ink" href="#about">О проекте</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ===== НАСТРОЙКИ ===== -->
+  <div id="settingsPanel" class="settings-panel" aria-hidden="true">
+    <div class="settings-backdrop" id="settingsBackdrop"></div>
+    <aside class="settings-content" role="dialog" aria-modal="true" aria-label="Настройки">
+      <div class="settings-header">
+        <h2>Настройки</h2>
+        <button id="settingsClose" class="settings-close" aria-label="Закрыть">×</button>
+      </div>
+      <div class="settings-body">
+        <fieldset class="settings-group">
+          <legend>Тема оформления</legend>
+          <div class="settings-options">
+            <button type="button" class="settings-option" data-theme-set="auto">
+              <span>Авто (по системе)</span><span class="check"></span>
+            </button>
+            <button type="button" class="settings-option" data-theme-set="light">
+              <span>Светлая</span><span class="check"></span>
+            </button>
+            <button type="button" class="settings-option" data-theme-set="dark">
+              <span>Тёмная</span><span class="check"></span>
+            </button>
+          </div>
+        </fieldset>
+
+        <fieldset class="settings-group">
+          <legend>Эффекты</legend>
+          <div class="settings-options">
+            <button type="button" class="settings-option" id="motionOption">
+              <span>Анимации</span><span class="check"></span>
+            </button>
+            <button type="button" class="settings-option" id="tourOption">
+              <span>Показать обучение снова</span><span class="check"></span>
+            </button>
+          </div>
+        </fieldset>
+
+        <fieldset class="settings-group">
+          <legend>Прогресс</legend>
+          <div class="settings-options">
+            <button type="button" class="settings-option" id="resetProgress">
+              <span>Начать игру заново</span><span class="check"></span>
+            </button>
+          </div>
+          <p class="mt-3 text-[11px] leading-relaxed text-muted">
+            Все решения и статусы дел будут сброшены. Отменить нельзя.
+          </p>
+        </fieldset>
+
+        <fieldset class="settings-group">
+          <legend>О проекте</legend>
+          <p class="text-[12px] leading-relaxed text-ink-soft">
+            Учебный проект по специальности «Обеспечение безопасности автоматизированных систем».
+            Всё — в защитном ключе. Кейсы вымышленные, собраны из типичных признаков.
+          </p>
+        </fieldset>
+      </div>
+    </aside>
+  </div>
+
+  <main id="main">
+
+    <!-- ===== HERO ===== -->
+    <section id="top" class="border-b border-border">
+      <div class="mx-auto max-w-shell px-5 pb-16 pt-10 md:px-8 md:pb-24 md:pt-16">
+        <div class="stack max-w-4xl">
+          <div class="page relative p-6 md:p-12">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <p class="chapter">Отдел по борьбе с мошенничеством</p>
+                <p class="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Дело № 042 · 2026</p>
+              </div>
+              <span class="stamp">Секретно</span>
+            </div>
+
+            <h1 class="mt-8 font-display text-[clamp(2.4rem,7.5vw,5.5rem)] font-black leading-[0.94] tracking-[-0.03em] text-ink">
+              Семь заявлений<br />на вашем столе
+            </h1>
+
+            <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft md:text-xl">
+              Вы — стажёр отдела. Сегодня первый день. Вам передали папку с семью
+              обращениями. <strong>Пять из них — мошенничество.</strong>
+              <strong>Два — настоящие ситуации</strong>, которые только выглядят подозрительно.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <span class="stamp-amber stamp">Стажёр</span>
+              <a href="#briefing" class="btn btn-red">Получить брифинг</a>
+              <a href="#cases" class="btn btn-ghost">К делам</a>
+            </div>
+          </div>
+        </div>
+
+        <dl class="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-4" data-reveal>
+          <div class="bg-paper-2 p-5">
+            <dt class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-muted">Заявлений</dt>
+            <dd class="mt-3 font-display text-4xl font-black text-ink md:text-5xl">7</dd>
+          </div>
+          <div class="bg-paper-2 p-5">
+            <dt class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-muted">Скамов</dt>
+            <dd class="mt-3 font-display text-4xl font-black text-red md:text-5xl">5</dd>
+          </div>
+          <div class="bg-paper-2 p-5">
+            <dt class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-muted">Настоящих</dt>
+            <dd class="mt-3 font-display text-4xl font-black text-green md:text-5xl">2</dd>
+          </div>
+          <div class="bg-paper-2 p-5">
+            <dt class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-muted">Схем</dt>
+            <dd class="mt-3 font-display text-4xl font-black text-ink md:text-5xl">5</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===== БРИФИНГ ===== -->
+    <section id="briefing" class="border-b border-border">
+      <div class="mx-auto max-w-shell px-5 py-16 md:px-8 md:py-24">
+        <div class="grid gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <p class="chapter">Брифинг · 08:15</p>
+            <h2 class="h-section mt-5">Ваш первый<br />рабочий день</h2>
+
+            <div class="mt-8 space-y-5 text-base leading-relaxed text-ink-soft">
+              <p id="briefingIntro">
+                В папке — семь заявлений. Каждое нужно разобрать по одной схеме:
+                прочитать показания, изучить улики, проанализировать сообщение подозреваемого,
+                вынести решение — скам это или нет. Если скам — определить схему.
+              </p>
+              <p>
+                <strong>Внимание:</strong> не все заявления — мошенничество. Два из семи —
+                настоящие ситуации, которые только выглядят подозрительно. Если вы привыкли
+                видеть скам везде — вы ошибётесь. Если вы слишком доверчивы — тоже.
+              </p>
+              <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                дела открываются по клику. разобранные — помечаются. счётчик — ниже.
+              </p>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <div class="progress-counter" id="progressBox">
+                <span class="dot" aria-hidden="true"></span>
+                <span id="progressText" aria-live="polite">разобрано: 0 из 7</span>
+              </div>
+              <a href="#cases" class="btn btn-red">К делам</a>
+            </div>
+
+            <div class="score-block" id="scoreBlock">
+              <div class="score-item">
+                <dt>Верных решений</dt>
+                <dd id="scoreDecisions">0 / 7</dd>
+              </div>
+              <div class="score-item">
+                <dt>Верных схем</dt>
+                <dd id="scoreSchemes">0 / 5</dd>
+              </div>
+              <div class="score-item">
+                <dt>Полностью решено</dt>
+                <dd id="scoreCases">0 / 7</dd>
+              </div>
+            </div>
+          </div>
+
+          <aside class="lg:col-span-5">
+            <div class="page p-6" data-reveal>
+              <span class="stamp-ink stamp">Памятка</span>
+              <h3 class="mt-5 font-display text-2xl font-black leading-tight text-ink">Как читать дело</h3>
+
+              <ol class="mt-5 space-y-4 text-sm leading-relaxed">
+                <li class="flex gap-3">
+                  <span class="font-mono text-[10px] font-bold text-red">01</span>
+                  <span><strong>Показания.</strong> Подчёркнутые фрагменты — уже отмеченные улики.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="font-mono text-[10px] font-bold text-red">02</span>
+                  <span><strong>Улики.</strong> Раскройте каждую — там детали и признак: красный флаг или чисто.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="font-mono text-[10px] font-bold text-red">03</span>
+                  <span><strong>Сообщение.</strong> Нажмите на подчёркнутое — в списке ниже подсветится объяснение.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="font-mono text-[10px] font-bold text-red">04</span>
+                  <span><strong>Решение.</strong> Скам или нет. Если скам — выберите схему.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="font-mono text-[10px] font-bold text-red">05</span>
+                  <span><strong>Заключение.</strong> После решения — объяснение эксперта и рекомендация.</span>
+                </li>
+              </ol>
+
+              <div class="mt-6 rounded-md border border-border bg-page p-4">
+                <p class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-muted">Пять схем в базе</p>
+                <ul class="mt-3 space-y-2 text-[12px] leading-relaxed text-ink-soft">
+                  <li><strong>Sextortion</strong> — шантаж интимом.</li>
+                  <li><strong>Lovescam</strong> — романтический развод.</li>
+                  <li><strong>Phishing</strong> — кража доступа через поддельные страницы.</li>
+                  <li><strong>Catfishing</strong> — фальшивая личность.</li>
+                  <li><strong>Scam</strong> — классический обман (инвестиции, вакансии, предоплата).</li>
+                </ul>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ДЕЛА ===== -->
+    <section id="cases" class="border-b border-border">
+      <div class="mx-auto max-w-shell px-5 py-16 md:px-8 md:py-24">
+        <div class="max-w-3xl">
+          <p class="chapter">Папка · 7 заявлений</p>
+          <h2 class="h-section mt-5">Поступившие<br />заявления</h2>
+          <p class="mt-6 max-w-xl text-base leading-relaxed text-ink-soft" data-reveal>
+            Семь историй. Откройте дело, изучите улики, вынесите решение.
+            Помните: <strong>пять — скам, два — настоящие</strong>. Быстрый переход — по индексу ниже.
+          </p>
+        </div>
+
+        <div id="caseIndex" class="case-index mt-10"></div>
+        <div id="casesList" class="space-y-6"></div>
+
+        <div id="finalMessage" hidden class="mt-12">
+          <div class="page p-8 text-center">
+            <span class="stamp stamp-green">Стажировка пройдена</span>
+            <p class="mt-6 font-display text-3xl font-black text-ink" id="finalTitle"></p>
+            <p class="mt-4 max-w-2xl mx-auto text-base leading-relaxed text-ink-soft" id="finalText"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== СКАНЕР ===== -->
+    <section id="scanner" class="border-b border-border">
+      <div class="mx-auto max-w-shell px-5 py-16 md:px-8 md:py-24">
+        <div class="grid gap-10 lg:grid-cols-12 lg:gap-10">
+          <div class="lg:col-span-5">
+            <p class="chapter">Инструмент эксперта</p>
+            <h2 class="h-section mt-5">Экспертиза<br />сообщения</h2>
+            <p class="mt-6 max-w-md text-base leading-relaxed text-ink-soft" data-reveal>
+              Вставьте текст письма, SMS или сообщения из мессенджера.
+              Экспертиза подчеркнёт маркеры, по которым обычно видно схему.
+            </p>
+            <p class="mt-4 max-w-md font-mono text-[11px] uppercase tracking-[0.16em] text-muted" data-reveal>
+              работает локально, в браузере, ничего не отправляется на сервер
+            </p>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="page p-6" data-reveal>
+              <label for="scanInput" class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-muted">
+                Текст для экспертизы
+              </label>
+              <textarea id="scanInput" class="textarea mt-2" placeholder="Например: «Здравствуйте! Ваша карта заблокирована. Срочно перейдите по ссылке и сообщите код из SMS, чтобы восстановить доступ»"></textarea>
+
+              <div class="mt-4 flex flex-wrap items-center gap-3">
+                <button id="scanBtn" type="button" class="btn btn-red">Провести экспертизу</button>
+                <button id="scanClear" type="button" class="btn btn-ghost">Очистить</button>
+                <p id="scanStatus" role="status" aria-live="polite" class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted"></p>
+              </div>
+
+              <div id="scanResult" class="mt-6 hidden">
+                <p class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-muted">Найденные маркеры</p>
+                <div id="scanFlags" class="mt-3 flex flex-wrap gap-2"></div>
+                <div id="scanOutput" class="mt-5 rounded-md border border-border bg-page p-4 text-sm leading-relaxed text-ink"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== КРАСНЫЕ ФЛАГИ ===== -->
+    <section id="flags" class="border-b border-border">
+      <div class="mx-auto max-w-shell px-5 py-16 md:px-8 md:py-24">
+        <div class="max-w-3xl">
+          <p class="chapter">Методика · 8 маркеров</p>
+          <h2 class="h-section mt-5">Восемь<br />красных флагов</h2>
+          <p class="mt-6 max-w-xl text-base leading-relaxed text-ink-soft" data-reveal>
+            Один флаг — ещё не приговор. Но два и больше — повод остановиться и проверить всё.
+          </p>
+        </div>
+
+        <ul class="mt-10 grid gap-3 md:grid-cols-2">
+          <li class="page flex items-start gap-4 p-5" data-reveal>
+            <span class="font-mono text-[11px] font-bold text-red mt-1 shrink-0">01</span>
+            <div><p class="font-display text-lg font-bold text-ink">Искусственная срочность</p>
+              <p class="mt-1 text-sm text-ink-soft">«Счёт сгорит через час», «успей до конца дня», «последний шанс».</p></div>
+          </li>
+          <li class="page flex items-start gap-4 p-5" data-reveal>
+            <span class="font-mono text-[11px] font-bold text-red mt-1 shrink-0">02</span>
+            <div><p class="font-display text-lg font-bold text-ink">Оплата криптой или подарочными картами</p>
+              <p class="mt-1 text-sm text-ink-soft">Там, где нет возврата и почти нет следа. Классика скама.</p></div>
+          </li>
+          <li class="page flex items-start gap-4 p-5" data-reveal>
+            <span class="font-mono text-[11px] font-bold text-red mt-1 shrink-0">03</span>
+            <div><p class="font-display text-lg font-bold text-ink">Просьба сообщить код из SMS</p>
+              <p class="mt-1 text-sm text-ink-soft">Настоящий банк или сервис так не делает никогда.</p></div>
+          </li>
+          <li class="page flex items-start gap-4 p-5" data-reveal>
+            <span class="font-mono text-[11px] font-bold text-red mt-1 shrink-0">04</span>
+            <div><p class="font-display text-lg font-bold text-ink">Отказ от видеозвонка</p>
+              <p class="mt-1 text-sm text-ink-soft">«Сломана камера», «стесняюсь», «позже» — уже второй месяц.</p></div>
+          </li>
+          <li class="page flex items-start gap-4 p-5" data-reveal>
+            <span class="font-mono text-[11px] font-bold text-red mt-1 shrink-0">05</span>
+            <div><p class="font-display text-lg font-bold text-ink">Ссылка в мессенджере «на банк»</p>
+              <p class="mt-1 text-sm text-ink-soft">Домен с опечаткой — главный признак фишинга. Проверяйте посимвольно.</p></div>
+          </li>
+          <li class="page flex items-start gap-4 p-5" data-reveal>
+            <span class="font-mono text-[11px] font-bold text-red mt-1 shrink-0">06</span>
+            <div><p class="font-display text-lg font-bold text-ink">«Никому не говори»</p>
+              <p class="mt-1 text-sm text-ink-soft">Изоляция от близких — приём, чтобы вы не получили второй взгляд.</p></div>
+          </li>
+          <li class="page flex items-start gap-4 p-5" data-reveal>
+            <span class="font-mono text-[11px] font-bold text-red mt-1 shrink-0">07</span>
+            <div><p class="font-display text-lg font-bold text-ink">Гарантированная прибыль</p>
+              <p class="mt-1 text-sm text-ink-soft">«30% в месяц без риска» — маркер пирамиды или скама.</p></div>
+          </li>
+          <li class="page flex items-start gap-4 p-5" data-reveal>
+            <span class="font-mono text-[11px] font-bold text-red mt-1 shrink-0">08</span>
+            <div><p class="font-display text-lg font-bold text-ink">Перевод на карту физлица</p>
+              <p class="mt-1 text-sm text-ink-soft">Оплата «по договору» не идёт на личную карту. Проверяйте реквизиты.</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== ТЕСТ ===== -->
+    <section id="quiz" class="border-b border-border">
+      <div class="mx-auto max-w-shell px-5 py-16 md:px-8 md:py-24">
+        <div class="max-w-2xl">
+          <p class="chapter">Аттестация стажёра</p>
+          <h2 class="h-section mt-5">Сможете<br />распознать?</h2>
+          <p class="mt-6 text-base leading-relaxed text-ink-soft" data-reveal>
+            Пять сценариев. В каждом нужно решить: скам или нет. <strong>Два из них — не скам.</strong>
+            После ответа — разбор. В конце — счёт.
+          </p>
+        </div>
+
+        <div class="mt-10 max-w-3xl">
+          <div class="page p-6 md:p-8" data-reveal>
+            <div class="flex items-center justify-between font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-muted">
+              <span id="quizProgress">вопрос 1 из 5</span>
+              <span id="quizScore" class="text-red">счёт: 0</span>
+            </div>
+
+            <div id="quizBody" class="mt-6">
+              <p id="quizScenario" class="font-display text-xl leading-relaxed text-ink"></p>
+              <div class="mt-7 flex flex-wrap gap-3">
+                <button type="button" class="quiz-opt" data-answer="scam">Скам</button>
+                <button type="button" class="quiz-opt" data-answer="ok">Не скам</button>
+              </div>
+            </div>
+
+            <div id="quizFeedback" class="mt-7 hidden rounded-md border-l-4 border-red bg-page p-4">
+              <p id="quizVerdict" class="font-mono text-[11px] font-bold uppercase tracking-[0.18em]"></p>
+              <p id="quizExplain" class="mt-2 text-sm leading-relaxed text-ink-soft"></p>
+            </div>
+
+            <div id="quizNav" class="mt-6 hidden">
+              <button id="quizNext" type="button" class="btn btn-red">Дальше</button>
+            </div>
+
+            <div id="quizFinal" class="hidden">
+              <p class="font-display text-4xl font-black text-ink" id="quizFinalTitle"></p>
+              <p class="mt-4 text-base leading-relaxed text-ink-soft" id="quizFinalText"></p>
+              <button id="quizRestart" type="button" class="btn btn-ghost mt-6">Пройти заново</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== О ПРОЕКТЕ ===== -->
+    <section id="about" class="border-b border-border">
+      <div class="mx-auto max-w-shell px-5 py-16 md:px-8 md:py-24">
+        <div class="grid gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <p class="chapter">Служебная записка</p>
+            <h2 class="h-section mt-5">О проекте</h2>
+            <p class="mt-6 max-w-xl text-base leading-relaxed text-ink-soft" data-reveal>
+              Сайт подготовлен в рамках курсового проекта по специальности
+              «Обеспечение безопасности автоматизированных систем». Цель — показать,
+              как устроены распространённые схемы мошенничества, и научить их
+              распознавать до того, как они сработают.
+            </p>
+            <p class="mt-4 max-w-xl text-base leading-relaxed text-ink-soft" data-reveal>
+              Формат — учебный детектив: семь заявлений, семь разборов. Пять дел — скам,
+              два — настоящие ситуации. Все кейсы вымышленные, но собраны из типичных
+              признаков. Весь контент — в защитном ключе, без инструкций для злоумышленников.
+            </p>
+          </div>
+
+          <aside class="lg:col-span-5">
+            <div class="page p-6" data-reveal>
+              <div class="flex items-center justify-between">
+                <p class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-muted">Карточка проекта</p>
+                <span class="stamp">№042</span>
+              </div>
+              <dl class="mt-6 space-y-4 text-sm">
+                <div class="flex justify-between gap-4 border-b border-soft pb-3">
+                  <dt class="text-muted">Специальность</dt><dd class="font-mono text-right text-ink">ОБАС</dd>
+                </div>
+                <div class="flex justify-between gap-4 border-b border-soft pb-3">
+                  <dt class="text-muted">Тема</dt><dd class="text-right text-ink">Мошенничество и защита</dd>
+                </div>
+                <div class="flex justify-between gap-4 border-b border-soft pb-3">
+                  <dt class="text-muted">Год</dt><dd class="font-mono text-right text-ink">2026</dd>
+                </div>
+                <div class="flex justify-between gap-4 border-b border-soft pb-3">
+                  <dt class="text-muted">Автор</dt><dd class="text-right text-ink">[ваше имя]</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt class="text-muted">Группа</dt><dd class="font-mono text-right text-ink">[ваша группа]</dd>
+                </div>
+              </dl>
+              <p class="mt-5 font-mono text-[11px] uppercase tracking-[0.15em] text-muted">
+                Замените плейсхолдеры перед защитой
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-paper-dark">
+    <div class="mx-auto max-w-shell px-5 py-12 md:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-8">
+        <div>
+          <p class="font-display text-2xl font-black text-ink">Отдел<span class="text-red"> №042</span></p>
+          <p class="mt-2 max-w-sm text-sm leading-relaxed text-ink-soft">
+            Учебный проект. Только защита — без инструкций для злоумышленников.
+          </p>
+        </div>
+        <nav aria-label="Навигация в подвале">
+          <ul class="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-ink-soft">
+            <li><a href="#briefing" class="hover:text-red transition-colors">Брифинг</a></li>
+            <li><a href="#cases" class="hover:text-red transition-colors">Дела</a></li>
+            <li><a href="#scanner" class="hover:text-red transition-colors">Экспертиза</a></li>
+            <li><a href="#quiz" class="hover:text-red transition-colors">Аттестация</a></li>
+            <li><a href="#about" class="hover:text-red transition-colors">О проекте</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="mt-10 border-t border-ink-soft pt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+        © 2026 Отдел №042 · Учебный проект · ОБАС
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===== ТУР ===== -->
+  <div id="tourCard" class="tour-card" hidden>
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="tour-step" id="tourStep">Шаг 1 из 4</p>
+        <h3 class="tour-title" id="tourTitle">Добро пожаловать в отдел</h3>
+      </div>
+      <button id="tourSkipIcon" type="button" class="text-muted hover:text-ink text-xl leading-none" aria-label="Пропустить обучение">×</button>
+    </div>
+    <p class="tour-text" id="tourText">Прочитайте брифинг — там правила игры. Затем переходите к делам.</p>
+    <div class="tour-actions">
+      <button type="button" id="tourSkip" data-tour="skip">Пропустить</button>
+      <button type="button" id="tourNext" class="primary" data-tour="next">Дальше →</button>
+    </div>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var prefersReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ===== УТИЛИТЫ ===== */
+    function storageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function storageSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function storageRemove(k) { try { localStorage.removeItem(k); } catch (e) {} }
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c];
+      });
+    }
+
+    /* ===== ТЕМА ===== */
+    function applyTheme(t) {
+      if (t === 'auto') {
+        var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', sys);
+      } else {
+        document.documentElement.setAttribute('data-theme', t);
+      }
+      // Обновить активную кнопку в настройках
+      var current = storageGet('theme') || 'auto';
+      document.querySelectorAll('[data-theme-set]').forEach(function(b) {
+        b.classList.toggle('is-active', b.dataset.themeSet === current);
+      });
+    }
+    function setTheme(t) {
+      if (t === 'auto') storageRemove('theme');
+      else storageSet('theme', t);
+      applyTheme(t);
+    }
+    // Init: если не сохранено — auto
+    (function initTheme() {
+      var saved = storageGet('theme');
+      applyTheme(saved || 'auto');
+      // Подписка на системные изменения при auto
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
+        if (!storageGet('theme')) applyTheme('auto');
+      });
+    })();
+
+    var themeToggle = document.getElementById('themeToggle');
+    if (themeToggle) {
+      themeToggle.addEventListener('click', function() {
+        var current = document.documentElement.getAttribute('data-theme');
+        setTheme(current === 'dark' ? 'light' : 'dark');
+      });
+    }
+
+    /* ===== НАСТРОЙКИ ===== */
+    var settingsPanel = document.getElementById('settingsPanel');
+    var settingsBtn = document.getElementById('settingsBtn');
+    var settingsClose = document.getElementById('settingsClose');
+    var settingsBackdrop = document.getElementById('settingsBackdrop');
+
+    function openSettings() {
+      settingsPanel.classList.add('is-open');
+      settingsPanel.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      if (settingsClose) settingsClose.focus();
+    }
+    function closeSettings() {
+      settingsPanel.classList.remove('is-open');
+      settingsPanel.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    if (settingsBtn) settingsBtn.addEventListener('click', openSettings);
+    if (settingsClose) settingsClose.addEventListener('click', closeSettings);
+    if (settingsBackdrop) settingsBackdrop.addEventListener('click', closeSettings);
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && settingsPanel.classList.contains('is-open')) {
+        closeSettings();
+      }
+    });
+
+    document.querySelectorAll('[data-theme-set]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        setTheme(btn.dataset.themeSet);
+      });
+    });
+
+    // Motion toggle
+    var motionOption = document.getElementById('motionOption');
+    var motionSetting = storageGet('motion') !== 'off';
+    function applyMotion() {
+      document.documentElement.style.setProperty('--motion', motionSetting ? '1' : '0');
+      if (motionOption) motionOption.classList.toggle('is-active', motionSetting);
+      if (!motionSetting || prefersReduce) {
+        document.documentElement.classList.add('no-motion');
+      } else {
+        document.documentElement.classList.remove('no-motion');
+      }
+    }
+    if (motionOption) {
+      motionOption.addEventListener('click', function() {
+        motionSetting = !motionSetting;
+        storageSet('motion', motionSetting ? 'on' : 'off');
+        applyMotion();
+      });
+    }
+    applyMotion();
+
+    // Reset progress
+    var resetProgress = document.getElementById('resetProgress');
+    if (resetProgress) {
+      resetProgress.addEventListener('click', function() {
+        if (confirm('Начать игру заново? Все решения и статусы дел будут сброшены.')) {
+          storageRemove('cases');
+          storageRemove('tourSeen');
+          window.location.reload();
+        }
+      });
+    }
+
+    // Tour option
+    var tourOption = document.getElementById('tourOption');
+    if (tourOption) {
+      tourOption.addEventListener('click', function() {
+        storageRemove('tourSeen');
+        closeSettings();
+        startTour();
+      });
+    }
+
+    /* ===== МОБИЛЬНОЕ МЕНЮ ===== */
+    var menuBtn = document.getElementById('menuBtn');
+    var mobileNav = document.getElementById('mobileNav');
+    if (menuBtn && mobileNav) {
+      menuBtn.addEventListener('click', function() {
+        var isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        mobileNav.hidden = isOpen;
+      });
+      mobileNav.addEventListener('click', function(e) {
+        if (e.target.closest('a')) {
+          menuBtn.setAttribute('aria-expanded', 'false');
+          mobileNav.hidden = true;
+        }
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && !mobileNav.hidden) {
+          menuBtn.setAttribute('aria-expanded', 'false');
+          mobileNav.hidden = true;
+          menuBtn.focus();
+        }
+      });
+    }
+
+    /* ===== ДАННЫЕ ДЕЛ ===== */
+    var CASES = [
+      {
+        num: '001', date: '14.03.2026 · 23:47', applicant: 'Анна К., 24', sum: '8 000 ₽',
+        title: 'Ночное сообщение в Telegram',
+        statement: 'Вчера ночью в Telegram написал неизвестный. Сказал, что у него есть мои интимные фото и видео. Потребовал 5 000 рублей в биткоине. Сказал, что у меня два часа, иначе отправит всё моим друзьям и в открытый доступ. Я испугалась, не спала, перевела. Через час он написал снова и потребовал ещё 3 000. Я не знаю, есть ли у него фото на самом деле.',
+        statementMarks: ['5 000 рублей в биткоине', 'у меня два часа', 'отправит всё моим друзьям', 'потребовал ещё 3 000'],
+        evidence: [
+          { title: 'Оплата в криптовалюте', detail: 'Анонимный, необратимый платёж. Следов почти нет — вернуть деньги невозможно.', red: true },
+          { title: 'Дедлайн 2 часа', detail: 'Искусственная срочность — не оставляет времени на размышления и совет с близкими.', red: true },
+          { title: 'Давление через соцсвязи', detail: '«Отправлю друзьям» — классический приём сексторшена. Цель — изоляция и страх.', red: true },
+          { title: 'Повторное требование', detail: 'После перевода — новое требование. Подтверждает: цель — не публикация, а деньги.', red: true },
+          { title: 'Личность не установлена', detail: 'Аккаунт создан недавно, фото профиля отсутствует. Типичный одноразовый аккаунт.', red: false }
+        ],
+        message: {
+          text: 'Привет! У меня есть твои интимные фото. Если не хочешь, чтобы они ушли друзьям и в открытый доступ — переведи 5000 рублей в биткоине. У тебя 2 часа. Если не заплатишь — я всё опубликую.',
+          marks: [
+            { text: 'интимные фото', reason: 'Угроза — основа схемы. Часто без реальных материалов.' },
+            { text: 'биткоине', reason: 'Анонимный необратимый платёж — вернуть деньги нельзя.' },
+            { text: '2 часа', reason: 'Искусственный дедлайн — не даёт подумать.' },
+            { text: 'опубликую', reason: 'Угроза публикацией — давление через страх.' }
+          ]
+        },
+        decision: 'scam', scheme: 'Sextortion', schemeSub: 'сексторшн · шантаж интимом',
+        verdict: 'Классический сексторшн. Массовая рассылка, рассчитанная на страх и скорость перевода. Часто без реальных материалов. Повторное требование после перевода это подтверждает: цель — не публикация, а деньги.',
+        recommendation: 'Не платить. Сохранить скриншоты переписки и реквизиты кошелька. Заблокировать аккаунт, пожаловаться платформе. Обратиться в полицию. Проверить настройки приватности в соцсетях, включить 2FA.'
+      },
+      {
+        num: '002', date: '22.03.2026 · 11:15', applicant: 'Дмитрий С., 34', sum: '60 000 ₽',
+        title: 'Три месяца переписки',
+        statement: 'Три месяца переписывался с девушкой с сайта знакомств. Звали Вероника. Встретиться не получилось — она якобы была за границей, то училась, то работала. Видеозвонок так и не состоялся — «сломана камера». Неделю назад написала, что её задержали на таможне и нужны деньги на адвоката. Я перевёл 40 000. Через три дня — ещё 20 000. Сегодня она удалила профиль.',
+        statementMarks: ['Три месяца переписывался с девушкой', 'Встретиться не получилось', 'Видеозвонок так и не состоялся', 'задержали на таможне', 'удалила профиль'],
+        evidence: [
+          { title: 'Долгая переписка без встречи', detail: 'Три месяца общения без личного контакта — «окупаемость» вложения. Чем дольше, тем сильнее привязанность.', red: true },
+          { title: 'Постоянные отговорки', detail: '«За границей», «учусь», «работаю» — классические причины, чтобы не встречаться.', red: true },
+          { title: 'Отказ от видеозвонка', detail: '«Сломана камера» в течение трёх месяцев — устойчивый признак фальшивого профиля.', red: true },
+          { title: 'Легенда с деньгами', detail: 'Таможня, адвокат, болезнь, билет — типичные «беды» для выманивания денег.', red: true },
+          { title: 'Исчезновение', detail: 'Удаление профиля после крупной суммы — «выход из схемы».', red: true }
+        ],
+        message: {
+          text: 'Привет, милый! Я снова застряла — в этот раз на таможне. Нужно срочно оплатить адвоката, 40 000 рублей. Я тебе всё верну, как только выберусь. Ты же мне поможешь? Я так на тебя рассчитываю.',
+          marks: [
+            { text: 'застряла', reason: 'Типичная «беда» — нужна срочно помощь.' },
+            { text: 'срочно оплатить', reason: 'Срочность + требование денег — классический lovescam.' },
+            { text: 'всё верну', reason: 'Обещание вернуть — чтобы снизить подозрение.' },
+            { text: 'рассчитываю', reason: 'Эмоциональное давление — «ты же мне поможешь?».' }
+          ]
+        },
+        decision: 'scam', scheme: 'Lovescam', schemeSub: 'лавскам · романтический развод',
+        verdict: 'Лавскам. Долгая переписка выстраивает доверие, потом — внезапная беда и просьба денег. Отказ от встреч и видеозвонков, легенда про таможню и адвоката, исчезновение после крупной суммы — всё это характерные признаки.',
+        recommendation: 'Заявление в полицию с приложением переписки и реквизитов. Проверить фото обратным поиском. Обратиться в банк — попытаться оспорить транзакцию. Впредь — не переводить деньги до личной встречи.'
+      },
+      {
+        num: '003', date: '05.04.2026 · 09:30', applicant: 'Елена В., 19', sum: '—',
+        title: 'Парень из Instagram',
+        statement: 'Познакомилась в Instagram с парнем. Он написал, что ему 23, работает моделью. Фото — как из журнала, очень красивые. Переписывались неделю. Попросил фото «для себя», сказал, что хочет «увидеть меня настоящей». Я отправила. Потом он стал требовать деньги, угрожая выложить фото. Я не переводила, но боюсь, что он всё-таки выложит.',
+        statementMarks: ['ему 23, работает моделью', 'Фото — как из журнала', 'Попросил фото «для себя»', 'требовать деньги, угрожая выложить фото'],
+        evidence: [
+          { title: 'Легенда «модель»', detail: 'Слишком идеальная легенда, нет конкретики: где работает, какое агентство, какие бренды.', red: true },
+          { title: 'Фото «как из журнала»', detail: 'Профессиональные фотографии — почти наверняка украдены. Обратный поиск покажет оригинал.', red: true },
+          { title: 'Просьба прислать фото', detail: 'Сбор компромата под предлогом «увидеть настоящую». Классика будущего шантажа.', red: true },
+          { title: 'Переход к вымогательству', detail: 'После получения фото — требование денег. Сценарий полностью соответствует.', red: true }
+        ],
+        message: {
+          text: 'Ты самая красивая, кого я видел. Пришли мне свои фото, хочу увидеть тебя настоящей. Я никому не покажу. Только для меня.',
+          marks: [
+            { text: 'Пришли мне свои фото', reason: 'Просьба прислать фото — сбор компромата.' },
+            { text: 'увидеть тебя настоящей', reason: 'Эмоциональный предлог для получения фото.' },
+            { text: 'никому не покажу', reason: 'Обещание тайны — признак подготовки к шантажу.' }
+          ]
+        },
+        decision: 'scam', scheme: 'Catfishing', schemeSub: 'кэтфишинг · фальшивый профиль',
+        verdict: 'Кэтфишинг с переходом к шантажу. Фальшивый профиль с украденными фото, эмоциональное вовлечение, просьба интимных фото, потом — вымогательство. Классическая связка catfishing → sextortion.',
+        recommendation: 'Не переводить деньги. Сохранить переписку и ссылку на профиль. Заблокировать, пожаловаться платформе. Проверить фото обратным поиском. Если фото интимные и есть угроза — заявление в полицию. Впредь — не отправлять интимные фото незнакомцам.'
+      },
+      {
+        num: '004', date: '12.04.2026 · 15:42', applicant: 'Сергей П., 45', sum: '80 000 ₽',
+        title: 'Письмо «от банка»',
+        statement: 'Пришло письмо: «Ваша карта заблокирована, перейдите по ссылке для разблокировки». Я перешёл по ссылке, ввёл номер карты, срок действия и CVV. Потом запросили код из SMS — я ввёл. Через 10 минут списали 80 000 рублей. Письмо пришло с адреса sberbank-online-protect.ru.',
+        statementMarks: ['Ваша карта заблокирована, перейдите по ссылке', 'запросили код из SMS', 'списали 80 000 рублей', 'sberbank-online-protect.ru'],
+        evidence: [
+          { title: 'Домен с опечаткой', detail: 'sberbank-online-protect.ru — не официальный домен. Лишние слова и дефисы — признак фишинга.', red: true },
+          { title: 'Запрос CVV', detail: 'Настоящий банк никогда не запрашивает CVV в письмах и по ссылкам.', red: true },
+          { title: 'Запрос кода из SMS', detail: 'Код из SMS — только для вас. Никому его не сообщают. Банк так не делает.', red: true },
+          { title: 'Быстрое списание', detail: 'Через 10 минут после ввода кода — списание. Злоумышленник получил доступ.', red: true },
+          { title: 'Давление срочностью', detail: '«Карта заблокирована» — заставляет действовать быстро, не проверяя домен.', red: true }
+        ],
+        message: {
+          text: 'Уважаемый клиент! Ваша карта заблокирована. Для разблокировки перейдите по ссылке: sberbank-online-protect.ru. Введите номер карты, срок действия, CVV и код из SMS.',
+          marks: [
+            { text: 'карта заблокирована', reason: 'Классическая фраза фишинга — давление срочностью.' },
+            { text: 'перейдите по ссылке', reason: 'Ссылка в письме — почти всегда фишинг.' },
+            { text: 'CVV', reason: 'Банк никогда не запрашивает CVV.' },
+            { text: 'код из SMS', reason: 'Код из SMS — только для вас. Никому не сообщать.' }
+          ]
+        },
+        decision: 'scam', scheme: 'Phishing', schemeSub: 'фишинг · кража доступа',
+        verdict: 'Фишинг. Поддельная страница банка, домен с опечаткой, запрос CVV и кода из SMS. После ввода данных — быстрое списание. Классическая схема кражи доступа.',
+        recommendation: 'Срочно позвонить в банк, заблокировать карту, запросить чарджбэк. Сменить пароли на всех сервисах. Включить 2FA. Заявление в полицию. Впредь — ссылки на банк только из приложения или закладок, код из SMS — никому.'
+      },
+      {
+        num: '005', date: '20.04.2026 · 10:05', applicant: 'Мария Л., 20', sum: '15 000 ₽',
+        title: 'Вакансия мечты',
+        statement: 'Мне написала HR-менеджер крупной компании. Предложила работу с зарплатой 200 000 ₽ в месяц, удалённо. Сказала, что для трудоустройства нужно оплатить доступ к обучающей платформе — 15 000 ₽. Я перевела, но теперь сомневаюсь. Собеседования не было, только переписка.',
+        statementMarks: ['зарплатой 200 000 ₽ в месяц', 'оплатить доступ к обучающей платформе', 'Собеседования не было'],
+        evidence: [
+          { title: 'Зарплата 200k без опыта', detail: 'Для позиции без собеседования и опыта — невозможно много. Рынок так не работает.', red: true },
+          { title: 'Нет собеседования', detail: 'Только переписка. Настоящий работодатель проводит интервью, часто несколько этапов.', red: true },
+          { title: 'Оплата «обучения»', detail: 'Требование оплатить доступ к платформе до трудоустройства — классический предлог для выманивания денег.', red: true },
+          { title: 'Компания не существует', detail: 'Проверка по названию и реквизитам — компания не найдена. Возможно, название вымышлено.', red: true }
+        ],
+        message: {
+          text: 'Здравствуйте, Мария! Мы рады предложить вам позицию в нашей компании. Зарплата — 200 000 рублей в месяц, работа удалённая. Для оформления нужно оплатить доступ к обучающей платформе — 15 000 рублей. После оплаты вы получите доступ и договор.',
+          marks: [
+            { text: '200 000 рублей в месяц', reason: 'Слишком высокая зарплата для позиции без интервью.' },
+            { text: 'оплатить доступ', reason: 'Требование оплаты до трудоустройства — предлог для выманивания.' },
+            { text: 'После оплаты', reason: 'Условие «сначала деньги» — красный флаг.' }
+          ]
+        },
+        decision: 'scam', scheme: 'Scam', schemeSub: 'скам · фальшивая вакансия',
+        verdict: 'Фальшивая вакансия. Слишком высокая зарплата, нет собеседования, требование оплаты «обучения» до трудоустройства, компания не существует. Классическая схема с предоплатой.',
+        recommendation: 'Заявление в полицию с приложением переписки и реквизитов. Обратиться в банк. Впредь — любое требование оплаты до трудоустройства — красный флаг. Проверяйте компанию по реквизитам и отзывам.'
+      },
+      {
+        num: '006', date: '22.04.2026 · 14:20', applicant: 'Лариса Н., 51', sum: '—',
+        title: 'SMS от банка',
+        statement: 'Пришло SMS: «Ваша карта заблокирована. Позвоните по номеру 8-800-555-35-35». Я испугалась и обратилась в полицию. Проверьте, мошенники ли это. Я не переводила деньги, но боюсь.',
+        statementMarks: ['карта заблокирована', '8-800-555-35-35'],
+        evidence: [
+          { title: 'Нет ссылки в SMS', detail: 'В сообщении нет ссылки — только предложение позвонить. Отличает от типичного фишинга.', red: false },
+          { title: 'Нет запроса кодов', detail: 'Не просят CVV, код из SMS или пароль. Только позвонить.', red: false },
+          { title: 'Официальный номер', detail: '8-800-555-35-35 — официальный номер банка (проверено на сайте банка).', red: false },
+          { title: 'Банк подтвердил', detail: 'Звонок в банк подтвердил: уведомление настоящее. Карта действительно заблокирована из-за подозрительной операции.', red: false }
+        ],
+        message: {
+          text: 'Уважаемый клиент! Ваша карта заблокирована. Позвоните по номеру 8-800-555-35-35 для разблокировки.',
+          marks: [
+            { text: 'карта заблокирована', reason: 'Типичная фраза фишинга — но здесь нет ссылки и запроса кодов. Проверьте номер.' },
+            { text: '8-800-555-35-35', reason: 'Номер нужно проверить на сайте банка. Официальный номер — это нормально.' }
+          ]
+        },
+        decision: 'ok', scheme: null, schemeSub: null,
+        verdict: 'Это НЕ скам. Официальное уведомление банка. Признаки: нет ссылки, нет запроса CVV или кода из SMS, номер 8-800-555-35-35 — официальный, банк подтвердил реальность уведомления. Карта действительно была заблокирована из-за подозрительной операции.',
+        recommendation: 'Позвонить по официальному номеру банка. Следовать инструкциям банка. Не переходить по ссылкам из SMS (даже если они появятся) и не сообщать коды. Если сомневаетесь — всегда звоните на номер с обратной стороны карты.'
+      },
+      {
+        num: '007', date: '23.04.2026 · 19:30', applicant: 'Борис Т., 28', sum: '30 000 ₽',
+        title: 'Сообщение от друга',
+        statement: 'Мой друг из университета написал, что его мама в больнице, срочно нужны 30 000 ₽. Я не знаю, верить ли. Вроде он всегда был честным, но вдруг аккаунт взломали? Он попросил перевести на его карту.',
+        statementMarks: ['мама в больнице', 'срочно нужны 30 000 ₽', 'на его карту'],
+        evidence: [
+          { title: 'Голос подтверждён', detail: 'Заявитель позвонил другу по телефону — голос его, всё подтвердил лично.', red: false },
+          { title: 'Соцсети подтверждают', detail: 'Мама друга выложила пост о больнице в соцсети за день до сообщения.', red: false },
+          { title: 'Карта совпадает', detail: 'Карта получателя оформлена на имя друга — Борис Б. Совпадение проверено.', red: false },
+          { title: 'История отношений', detail: 'Друзья раньше помогали друг другу. Есть история доверия.', red: false },
+          { title: 'Сумма реалистична', detail: '30 000 ₽ — реалистичная сумма для больницы. Не «миллион на операцию».', red: false }
+        ],
+        message: {
+          text: 'Привет. Слушай, мама в больнице, срочно нужны деньги. Можешь 30к до пятницы? Верну. Вот моя карта: 4276 0000 0000 0000, Борис Б.',
+          marks: [
+            { text: 'мама в больнице', reason: 'Типичная легенда — но здесь подтверждена голосом и соцсетями.' },
+            { text: 'срочно нужны деньги', reason: 'Срочность — повод насторожиться. Но голос подтвердил.' },
+            { text: '4276 0000 0000 0000', reason: 'Карта: проверьте, совпадает ли имя. Здесь — Борис Б., совпадает.' }
+          ]
+        },
+        decision: 'ok', scheme: null, schemeSub: null,
+        verdict: 'Это НЕ скам. Реальная просьба о помощи. Голос подтверждён, мама действительно в больнице (пост в соцсети), карта оформлена на имя друга, история доверия. Все проверки пройдены — можно помогать.',
+        recommendation: 'Помочь другу. Впредь — при любой просьбе денег в мессенджере сначала позвоните и убедитесь, что это действительно ваш знакомый. Голос — главная проверка.'
+      }
+    ];
+
+    /* ===== СОСТОЯНИЕ ===== */
+    var state = {
+      decisionsCorrect: 0,
+      schemesCorrect: 0,
+      casesSolved: 0,
+      totalCases: CASES.length,
+      totalScams: CASES.filter(function(c) { return c.decision === 'scam'; }).length,
+      closedCases: new Set()
+    };
+
+    // Восстановление из localStorage (если есть)
+    function loadState() {
+      var saved = storageGet('cases');
+      if (!saved) return;
+      try {
+        var parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === 'object') {
+          state.decisionsCorrect = parsed.decisionsCorrect || 0;
+          state.schemesCorrect = parsed.schemesCorrect || 0;
+          state.casesSolved = parsed.casesSolved || 0;
+          if (Array.isArray(parsed.closedCases)) {
+            state.closedCases = new Set(parsed.closedCases);
+          }
+        }
+      } catch(e) {}
+    }
+    function saveState() {
+      storageSet('cases', JSON.stringify({
+        decisionsCorrect: state.decisionsCorrect,
+        schemesCorrect: state.schemesCorrect,
+        casesSolved: state.casesSolved,
+        closedCases: Array.from(state.closedCases)
+      }));
+    }
+    loadState();
+
+    /* ===== РЕНДЕР ДЕЛ ===== */
+    function applyStatementMarks(text, marks) {
+      var result = escapeHtml(text);
+      if (!marks || !marks.length) return result;
+      marks.forEach(function(mark, i) {
+        var escaped = escapeHtml(mark);
+        result = result.replace(escaped, '<mark class="ev" data-n="' + (i+1) + '">' + escaped + '</mark>');
+      });
+      return result;
+    }
+    function renderMessage(message) {
+      var text = escapeHtml(message.text);
+      message.marks.forEach(function(m, i) {
+        var escaped = escapeHtml(m.text);
+        text = text.replace(escaped, '<mark class="m-flag" data-n="' + (i+1) + '">' + escaped + '</mark>');
+      });
+      var reasonsHtml = message.marks.map(function(m, i) {
+        return '<li data-n="' + (i+1) + '"><span class="m-num">' + (i+1) + '</span><span>' + escapeHtml(m.reason) + '</span></li>';
+      }).join('');
+      return '<blockquote class="m-text">' + text + '</blockquote><ol class="m-reasons">' + reasonsHtml + '</ol>';
+    }
+    function renderEvidence(evidence) {
+      return evidence.map(function(e, i) {
+        var badge = e.red
+          ? '<span class="ev-red-badge">красный флаг</span>'
+          : '<span class="ev-clean-badge">чисто</span>';
+        return '<details class="evidence-item"><summary>' +
+          '<span class="ev-num">У' + (i+1) + '</span>' +
+          '<span class="ev-title">' + escapeHtml(e.title) + '</span>' +
+          '<span class="ev-toggle" aria-hidden="true">+</span>' +
+          '</summary><div class="ev-detail">' + escapeHtml(e.detail) + badge + '</div></details>';
+      }).join('');
+    }
+
+    function renderCase(c, index) {
+      var schemeButtons = '';
+      if (c.decision === 'scam') {
+        var schemes = ['Sextortion', 'Lovescam', 'Phishing', 'Catfishing', 'Scam'];
+        schemeButtons = schemes.map(function(s) {
+          return '<button type="button" class="scheme-btn" data-scheme="' + s + '">' + s + '</button>';
+        }).join('');
+      }
+      var isClosed = state.closedCases.has(c.num);
+      var statusText = 'Открыто';
+      var statusClass = '';
+      if (isClosed) {
+        statusText = 'Разобрано';
+        statusClass = ' status-done';
+      }
+
+      return '<article class="page case-file" id="case-' + c.num + '" data-case-id="' + c.num + '" data-decision="' + c.decision + '" data-scheme="' + (c.scheme || '') + '" data-closed="' + (isClosed ? 'true' : 'false') + '" data-decision-made="' + (isClosed ? 'true' : 'false') + '" data-scheme-made="' + (isClosed ? 'true' : 'false') + '">' +
+        '<details class="case-collapse"' + (index === 0 ? ' open' : '') + '>' +
+          '<summary>' +
+            '<h3>Дело № ' + c.num + ' — ' + escapeHtml(c.title) + '</h3>' +
+            '<span class="toggle" aria-hidden="true">+</span>' +
+          '</summary>' +
+          '<div class="case-body">' +
+            '<div class="case-top">' +
+              '<div><span class="case-num">Дело № ' + c.num + '</span><span class="case-status' + statusClass + '">' + statusText + '</span></div>' +
+              '<span class="case-date">' + escapeHtml(c.date) + '</span>' +
+            '</div>' +
+            '<dl class="case-meta">' +
+              '<div><dt>Поступило</dt><dd>' + escapeHtml(c.date) + '</dd></div>' +
+              '<div><dt>Заявитель</dt><dd>' + escapeHtml(c.applicant) + '</dd></div>' +
+              '<div><dt>Сумма ущерба</dt><dd>' + escapeHtml(c.sum) + '</dd></div>' +
+            '</dl>' +
+            '<div class="case-statement">' +
+              '<p class="chapter">Показания заявителя</p>' +
+              '<blockquote>' + applyStatementMarks(c.statement, c.statementMarks) + '</blockquote>' +
+            '</div>' +
+            '<div class="case-evidence">' +
+              '<p class="chapter">Улики — раскройте каждую</p>' +
+              renderEvidence(c.evidence) +
+            '</div>' +
+            '<div class="case-message">' +
+              '<p class="chapter">Сообщение подозреваемого — нажмите на подчёркнутое</p>' +
+              renderMessage(c.message) +
+            '</div>' +
+            '<div class="case-decision">' +
+              '<p class="chapter">Ваше решение</p>' +
+              '<div class="decision-buttons">' +
+                '<button type="button" class="decision-btn" data-decision="scam">Скам</button>' +
+                '<button type="button" class="decision-btn" data-decision="ok">Не скам</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="case-scheme" hidden>' +
+              '<p class="chapter">Какая схема? Выберите одну</p>' +
+              '<div class="scheme-buttons">' + schemeButtons + '</div>' +
+            '</div>' +
+            '<div class="case-verdict" hidden>' +
+              '<p class="chapter">Заключение эксперта</p>' +
+              '<div class="verdict-content" data-verdict></div>' +
+            '</div>' +
+          '</div>' +
+        '</details>' +
+      '</article>';
+    }
+
+    function renderCaseIndex() {
+      var idx = document.getElementById('caseIndex');
+      if (!idx) return;
+      idx.innerHTML = CASES.map(function(c) {
+        return '<button type="button" class="case-tab" data-jump="' + c.num + '" aria-label="Перейти к делу №' + c.num + '">' +
+          '<span class="case-tab-num">' + c.num + '</span>' +
+          '<span class="case-tab-dot" aria-hidden="true"></span>' +
+        '</button>';
+      }).join('');
+      updateCaseIndex();
+    }
+
+    function updateCaseIndex() {
+      document.querySelectorAll('.case-tab').forEach(function(tab) {
+        var id = tab.dataset.jump;
+        var caseEl = document.querySelector('.case-file[data-case-id="' + id + '"]');
+        var dot = tab.querySelector('.case-tab-dot');
+        if (!caseEl || !dot) return;
+        var status = caseEl.querySelector('.case-status');
+        if (status && status.classList.contains('status-done')) {
+          dot.className = 'case-tab-dot is-done';
+        } else if (status && status.classList.contains('status-error')) {
+          dot.className = 'case-tab-dot is-error';
+        } else {
+          dot.className = 'case-tab-dot';
+        }
+      });
+    }
+
+    /* ===== ПРОГРЕСС ===== */
+    function updateScoreboard() {
+      var progressText = document.getElementById('progressText');
+      var progressBox = document.getElementById('progressBox');
+      if (progressText) progressText.textContent = 'разобрано: ' + state.casesSolved + ' из ' + state.totalCases;
+      if (progressBox) progressBox.classList.toggle('is-done', state.casesSolved === state.totalCases);
+
+      var scoreDec = document.getElementById('scoreDecisions');
+      var scoreSch = document.getElementById('scoreSchemes');
+      var scoreCas = document.getElementById('scoreCases');
+      if (scoreDec) {
+        scoreDec.textContent = state.decisionsCorrect + ' / ' + state.totalCases;
+        scoreDec.className = state.decisionsCorrect === state.totalCases ? 'is-ok' : '';
+      }
+      if (scoreSch) {
+        scoreSch.textContent = state.schemesCorrect + ' / ' + state.totalScams;
+        scoreSch.className = state.schemesCorrect === state.totalScams ? 'is-ok' : '';
+      }
+      if (scoreCas) {
+        scoreCas.textContent = state.casesSolved + ' / ' + state.totalCases;
+        scoreCas.className = state.casesSolved === state.totalCases ? 'is-ok' : '';
+      }
+    }
+
+    function checkAllSolved() {
+      if (state.casesSolved === state.totalCases) {
+        var fm = document.getElementById('finalMessage');
+        if (fm) fm.hidden = false;
+        var ft = document.getElementById('finalTitle');
+        var fx = document.getElementById('finalText');
+        if (ft) ft.textContent = 'Все ' + state.totalCases + ' дел разобраны';
+        if (fx) {
+          if (state.decisionsCorrect === state.totalCases && state.schemesCorrect === state.totalScams) {
+            fx.textContent = 'Идеально. Вы верно определили все решения и схемы. Стажировка пройдена — теперь вы знаете, как устроены схемы и как от них защититься.';
+          } else {
+            fx.textContent = 'Стажировка пройдена. Верных решений: ' + state.decisionsCorrect + ' из ' + state.totalCases + ', верных схем: ' + state.schemesCorrect + ' из ' + state.totalScams + '. Есть над чем работать — но главное, что вы уже понимаете, как устроен обман.';
+          }
+        }
+      }
+    }
+
+    /* ===== РЕНДЕР ===== */
+    var casesList = document.getElementById('casesList');
+    if (casesList) {
+      casesList.innerHTML = CASES.map(renderCase).join('');
+    }
+    renderCaseIndex();
+    updateScoreboard();
+
+    /* ===== ОБРАБОТЧИКИ ДЕЛ ===== */
+    function showVerdict(caseEl, allCorrect, correctDecision, correctScheme) {
+      var verdictEl = caseEl.querySelector('.case-verdict');
+      var contentEl = caseEl.querySelector('[data-verdict]');
+      var verdictHidden = verdictEl.hidden;
+
+      var caseId = caseEl.dataset.caseId;
+      var caseData = CASES.find(function(c) { return c.num === caseId; });
+      if (!caseData) return;
+
+      var isScam = caseData.decision === 'scam';
+      var feedbackClass = allCorrect ? 'feedback-ok' : 'feedback-err';
+      var feedbackText = allCorrect ? '✓ Решение верное' : '✗ Решение неверное';
+      var schemeTitle = isScam ? (caseData.scheme || 'Scam') : 'Не скам';
+      var schemeSub = isScam ? (caseData.schemeSub || '') : 'настоящая ситуация';
+
+      contentEl.innerHTML = '' +
+        '<div class="' + feedbackClass + '">' + feedbackText + '</div>' +
+        '<p class="verdict-scheme-name">' + escapeHtml(schemeTitle) + '</p>' +
+        (schemeSub ? '<p class="verdict-scheme-sub' + (isScam ? '' : ' is-ok') + '">' + escapeHtml(schemeSub) + '</p>' : '') +
+        '<p class="verdict-text">' + escapeHtml(caseData.verdict) + '</p>' +
+        '<p class="verdict-rec"><strong>Рекомендация:</strong> ' + escapeHtml(caseData.recommendation) + '</p>';
+      contentEl.className = 'verdict-content' + (allCorrect ? ' is-ok' : '');
+      verdictEl.hidden = false;
+
+      if (verdictHidden && caseEl.dataset.closed !== 'true') {
+        caseEl.dataset.closed = 'true';
+        state.closedCases.add(caseId);
+        state.casesSolved = state.closedCases.size;
+        if (allCorrect) {
+          state.decisionsCorrect++;
+          if (isScam && correctScheme === caseData.scheme) {
+            state.schemesCorrect++;
+          }
+        }
+        var statusEl = caseEl.querySelector('.case-status');
+        if (statusEl) {
+          statusEl.textContent = allCorrect ? 'Разобрано' : 'Разобрано (ошибки)';
+          statusEl.classList.add(allCorrect ? 'status-done' : 'status-error');
+        }
+        updateScoreboard();
+        updateCaseIndex();
+        checkAllSolved();
+        saveState();
+      }
+    }
+
+    function handleDecision(caseEl, chosen) {
+      if (caseEl.dataset.decisionMade === 'true') return;
+      caseEl.dataset.decisionMade = 'true';
+
+      var correctDecision = caseEl.dataset.decision;
+      var isCorrect = chosen === correctDecision;
+
+      caseEl.querySelectorAll('.decision-btn').forEach(function(b) {
+        b.disabled = true;
+        if (b.dataset.decision === chosen) {
+          b.classList.add(isCorrect ? 'correct' : 'wrong');
+        }
+        if (b.dataset.decision === correctDecision) {
+          b.classList.add('correct');
+        }
+      });
+
+      if (isCorrect && correctDecision === 'scam') {
+        var schemeBox = caseEl.querySelector('.case-scheme');
+        if (schemeBox) schemeBox.hidden = false;
+      } else if (isCorrect && correctDecision === 'ok') {
+        showVerdict(caseEl, true, correctDecision, null);
+      } else {
+        showVerdict(caseEl, false, correctDecision, null);
+      }
+    }
+
+    function handleScheme(caseEl, chosen) {
+      if (caseEl.dataset.schemeMade === 'true') return;
+      caseEl.dataset.schemeMade = 'true';
+
+      var correctScheme = caseEl.dataset.scheme;
+      var isCorrect = chosen === correctScheme;
+
+      caseEl.querySelectorAll('.scheme-btn').forEach(function(b) {
+        b.disabled = true;
+        if (b.dataset.scheme === chosen) {
+          b.classList.add(isCorrect ? 'correct' : 'wrong');
+        }
+        if (b.dataset.scheme === correctScheme) {
+          b.classList.add('correct');
+        }
+      });
+
+      showVerdict(caseEl, isCorrect, 'scam', chosen);
+    }
+
+    // Делегирование
+    document.addEventListener('click', function(e) {
+      var decisionBtn = e.target.closest('.decision-btn');
+      if (decisionBtn) {
+        var caseEl = decisionBtn.closest('.case-file');
+        if (caseEl) handleDecision(caseEl, decisionBtn.dataset.decision);
+        return;
+      }
+      var schemeBtn = e.target.closest('.scheme-btn');
+      if (schemeBtn) {
+        var caseEl2 = schemeBtn.closest('.case-file');
+        if (caseEl2) handleScheme(caseEl2, schemeBtn.dataset.scheme);
+        return;
+      }
+      var mFlag = e.target.closest('mark.m-flag');
+      if (mFlag) {
+        var n = mFlag.dataset.n;
+        var caseEl3 = mFlag.closest('.case-file');
+        if (caseEl3) {
+          caseEl3.querySelectorAll('.m-flag.active').forEach(function(el) { el.classList.remove('active'); });
+          caseEl3.querySelectorAll('.m-reasons li.active').forEach(function(el) { el.classList.remove('active'); });
+          mFlag.classList.add('active');
+          var reason = caseEl3.querySelector('.m-reasons li[data-n="' + n + '"]');
+          if (reason) reason.classList.add('active');
+        }
+        return;
+      }
+      var caseTab = e.target.closest('.case-tab');
+      if (caseTab) {
+        var jumpId = caseTab.dataset.jump;
+        var target = document.getElementById('case-' + jumpId);
+        if (target) {
+          var details = target.querySelector('details');
+          if (details) details.open = true;
+          target.scrollIntoView({ behavior: prefersReduce ? 'auto' : 'smooth', block: 'start' });
+          // Небольшая подсветка
+          target.classList.add('is-in');
+        }
+        return;
+      }
+    });
+
+    /* ===== СКАНЕР ===== */
+    var scanInput = document.getElementById('scanInput');
+    var scanBtn = document.getElementById('scanBtn');
+    var scanClear = document.getElementById('scanClear');
+    var scanStatus = document.getElementById('scanStatus');
+    var scanResult = document.getElementById('scanResult');
+    var scanFlags = document.getElementById('scanFlags');
+    var scanOutput = document.getElementById('scanOutput');
+    var flagRules = [
+      { label: 'крипта / анонимный платёж', words: ['биткоин','биткоины','btc','крипт','крипта','криптовалют','usdt','tether','eth','эфир','кошелёк','wallet'] },
+      { label: 'искусственная срочность', words: ['срочно','немедленно','сейчас же','24 часа','2 часа','один час','успей','последний шанс','счёт сгорит','время истекает','быстро'] },
+      { label: 'просьба скрыть', words: ['никому не говори','не рассказывай','только между нами','не говори родным','никому ни слова'] },
+      { label: 'требование денег', words: ['переведи','переведите','оплати','оплатите','скинь','скиньте','займи','пришли денег','нужны деньги'] },
+      { label: 'запрос кода / пароля', words: ['код из смс','код из sms','подтверди код','сообщите код','пришли код','пароль','cvv','пин-код','пинкод','секретный код'] },
+      { label: 'гарантированная выгода', words: ['гарантировано','гарантируем','100%','без риска','стабильный доход','гарантированная прибыль','точно вырастет'] },
+      { label: 'угроза / шантаж', words: ['опубликую','покажу друзьям','разошлю','твои фото','ваши фото','интим','шантаж','если не заплатишь','если не переведёшь'] },
+      { label: 'ссылка в сообщении', words: ['перейди по ссылке','перейдите по ссылке','ссылка ниже','http://','https://','нажми сюда','жми здесь'] }
+    ];
+    function highlightText(text, matches) {
+      var escaped = escapeHtml(text);
+      matches.forEach(function(w) {
+        var re = new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+        escaped = escaped.replace(re, '<mark class="flag">$1</mark>');
+      });
+      return escaped;
+    }
+    if (scanBtn && scanInput && scanResult) {
+      scanBtn.addEventListener('click', function() {
+        var raw = (scanInput.value || '').trim();
+        if (!raw) {
+          scanStatus.textContent = 'вставьте текст';
+          scanStatus.className = 'font-mono text-[11px] uppercase tracking-[0.16em] text-amber';
+          scanResult.classList.add('hidden');
+          return;
+        }
+        var lower = raw.toLowerCase();
+        var found = [];
+        var allMatches = [];
+        flagRules.forEach(function(rule) {
+          var hits = rule.words.filter(function(w) { return lower.indexOf(w.toLowerCase()) !== -1; });
+          if (hits.length) {
+            found.push({ rule: rule, hits: hits });
+            hits.forEach(function(h) { allMatches.push(h); });
+          }
+        });
+        scanFlags.innerHTML = '';
+        if (!found.length) {
+          scanStatus.textContent = 'маркеров не найдено — но это не гарантия';
+          scanStatus.className = 'font-mono text-[11px] uppercase tracking-[0.16em] text-green';
+          scanResult.classList.remove('hidden');
+          scanOutput.innerHTML = 'Совпадений по базе маркеров нет. Это не значит, что сообщение безопасно: схемы эволюционируют, а часть признаков — не в словах, а в контексте. Если сомневаетесь — не переводите деньги и не сообщайте коды.';
+        } else {
+          scanStatus.textContent = 'найдено маркеров: ' + found.length;
+          scanStatus.className = 'font-mono text-[11px] uppercase tracking-[0.16em] text-red';
+          found.forEach(function(f) {
+            var chip = document.createElement('span');
+            chip.className = 'inline-flex items-center rounded-md border border-red bg-paper px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-red';
+            chip.textContent = f.label;
+            scanFlags.appendChild(chip);
+          });
+          scanResult.classList.remove('hidden');
+          scanOutput.innerHTML = 'Подчёркнутые фрагменты:<br><br>' + highlightText(raw, allMatches);
+        }
+      });
+      if (scanClear) {
+        scanClear.addEventListener('click', function() {
+          scanInput.value = '';
+          scanResult.classList.add('hidden');
+          scanStatus.textContent = '';
+        });
+      }
+    }
+
+    /* ===== ТЕСТ ===== */
+    var quizData = [
+      { scenario: 'В мессенджер приходит сообщение: «Привет! У меня есть твои интимные фото. Если не хочешь, чтобы они ушли друзьям и в открытый доступ — переведи 5000 ₽ в биткоине. У тебя 2 часа».', answer: 'scam', explain: 'Классический сексторшн. Массовая рассылка, рассчитанная на страх и скорость. Часто без реальных материалов. Правильно: не платить, сохранить скриншоты, заблокировать, сообщить в полицию.' },
+      { scenario: 'Сайт «банка» после входа просит подтвердить карту: ввести номер, срок действия и CVV. В адресной строке — sberbank-online-protect.ru.', answer: 'scam', explain: 'Фишинг. Домен с опечаткой и лишними словами — главный признак. Настоящий банк не запрашивает CVV и не присылает ссылки в мессенджере. Правильно: закрыть, зайти в банк через приложение или закладку.' },
+      { scenario: 'SMS от банка: «Ваша карта заблокирована. Позвоните по номеру 8-800-555-35-35». Ссылок нет, коды не запрашивают. Номер совпадает с официальным номером банка на сайте.', answer: 'ok', explain: 'Это НЕ скам. Официальное уведомление банка. Нет ссылки, нет запроса CVV или кода из SMS, номер официальный. Правильно: позвонить по номеру с обратной стороны карты и уточнить.' },
+      { scenario: 'Телеграм-бот обещает: «Гарантируем 30% прибыли в месяц. Вложи 10 000 ₽ — получи 13 000 через 30 дней. Без риска».', answer: 'scam', explain: 'Инвестиционный скам. Гарантированная высокая доходность — маркер пирамиды или мошенничества. Никаких «без риска» в реальных инвестициях не бывает.' },
+      { scenario: 'Друг из университета пишет: «Мама в больнице, срочно нужны 30 000 ₽. Вот моя карта». Вы позвонили ему — голос его, всё подтвердил. Мама выложила пост о больнице в соцсети. Карта на его имя.', answer: 'ok', explain: 'Это НЕ скам. Реальная просьба о помощи. Голос подтверждён, соцсети подтверждают, карта на его имя. Правильно: помочь. Впредь — при любой просьбе денег в мессенджере сначала позвоните.' }
+    ];
+
+    var quizIndex = 0;
+    var quizScore = 0;
+    var quizAnswered = false;
+    var quizBody = document.getElementById('quizBody');
+    var quizScenario = document.getElementById('quizScenario');
+    var quizFeedback = document.getElementById('quizFeedback');
+    var quizVerdict = document.getElementById('quizVerdict');
+    var quizExplain = document.getElementById('quizExplain');
+    var quizNav = document.getElementById('quizNav');
+    var quizNext = document.getElementById('quizNext');
+    var quizFinal = document.getElementById('quizFinal');
+    var quizFinalTitle = document.getElementById('quizFinalTitle');
+    var quizFinalText = document.getElementById('quizFinalText');
+    var quizRestart = document.getElementById('quizRestart');
+    var quizProgress = document.getElementById('quizProgress');
+    var quizScoreEl = document.getElementById('quizScore');
+    var quizOpts = document.querySelectorAll('.quiz-opt');
+
+    function renderQuiz() {
+      quizAnswered = false;
+      var q = quizData[quizIndex];
+      quizScenario.textContent = q.scenario;
+      quizProgress.textContent = 'вопрос ' + (quizIndex + 1) + ' из ' + quizData.length;
+      quizScoreEl.textContent = 'счёт: ' + quizScore;
+      quizFeedback.classList.add('hidden');
+      quizNav.classList.add('hidden');
+      quizFinal.classList.add('hidden');
+      quizBody.classList.remove('hidden');
+      quizOpts.forEach(function(btn) {
+        btn.disabled = false;
+        btn.classList.remove('correct', 'wrong');
+      });
+    }
+    function handleAnswer(chosen) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      var q = quizData[quizIndex];
+      var isCorrect = chosen === q.answer;
+      if (isCorrect) quizScore++;
+      quizOpts.forEach(function(btn) {
+        btn.disabled = true;
+        if (btn.dataset.answer === q.answer) btn.classList.add('correct');
+        if (btn.dataset.answer === chosen && !isCorrect) btn.classList.add('wrong');
+      });
+      quizVerdict.textContent = isCorrect ? 'верно' : 'мимо';
+      quizVerdict.className = isCorrect
+        ? 'font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-green'
+        : 'font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-red';
+      quizFeedback.className = 'mt-7 rounded-md border-l-4 bg-page p-4 ' + (isCorrect ? 'border-green' : 'border-red');
+      quizExplain.textContent = q.explain;
+      quizFeedback.classList.remove('hidden');
+      quizNav.classList.remove('hidden');
+      quizScoreEl.textContent = 'счёт: ' + quizScore;
+      quizNext.textContent = (quizIndex === quizData.length - 1) ? 'Показать результат' : 'Дальше';
+    }
+    quizOpts.forEach(function(btn) {
+      btn.addEventListener('click', function() { handleAnswer(btn.dataset.answer); });
+    });
+    if (quizNext) {
+      quizNext.addEventListener('click', function() {
+        if (quizIndex < quizData.length - 1) {
+          quizIndex++;
+          renderQuiz();
+        } else {
+          showFinal();
+        }
+      });
+    }
+    function showFinal() {
+      quizBody.classList.add('hidden');
+      quizFeedback.classList.add('hidden');
+      quizNav.classList.add('hidden');
+      quizFinal.classList.remove('hidden');
+      var total = quizData.length;
+      var pct = Math.round((quizScore / total) * 100);
+      quizFinalTitle.textContent = quizScore + ' из ' + total + ' — ' + pct + '%';
+      if (quizScore === total) {
+        quizFinalText.textContent = 'Идеально. Красные флаги и настоящие ситуации вы различаете сразу — это и есть лучшая защита.';
+      } else if (quizScore >= 3) {
+        quizFinalText.textContent = 'Хорошо. Большинство схем распознаётся, но есть куда расти — вернитесь к разделу «Дела» и «Красные флаги».';
+      } else {
+        quizFinalText.textContent = 'Есть над чем работать. Перечитайте раздел «Дела» — там разобраны все сценарии.';
+      }
+      quizProgress.textContent = 'аттестация завершена';
+    }
+    if (quizRestart) {
+      quizRestart.addEventListener('click', function() {
+        quizIndex = 0;
+        quizScore = 0;
+        renderQuiz();
+      });
+    }
+    if (quizScenario) renderQuiz();
+
+    /* ===== ТУР ===== */
+    var tourCard = document.getElementById('tourCard');
+    var tourStep = document.getElementById('tourStep');
+    var tourTitle = document.getElementById('tourTitle');
+    var tourText = document.getElementById('tourText');
+    var tourNext = document.getElementById('tourNext');
+    var tourSkip = document.getElementById('tourSkip');
+    var tourSkipIcon = document.getElementById('tourSkipIcon');
+
+    var tourSteps = [
+      { selector: '#briefing', title: 'Брифинг', text: 'Начните с брифинга — там правила игры. Вы стажёр, на столе 7 заявлений: 5 скамов и 2 настоящих.' },
+      { selector: '#cases', title: 'Индекс дел', text: 'Вот все 7 дел. Кликните на номер — перейдёт к делу и раскроет его. Цвет точки: жёлтый — открыто, зелёный — решено верно, красный — с ошибкой.' },
+      { selector: '#case-001', title: 'Разбор дела', text: 'Внутри — показания с уликами, раскрывающиеся доказательства, сообщение подозреваемого и кнопки решения. Клик по подчёркнутому в сообщении — объяснение.' },
+      { selector: '#quiz', title: 'Аттестация', text: 'В конце — тест из 5 сценариев. Пройдёте — увидите счёт. Удачи, стажёр!' }
+    ];
+    var tourIndex = 0;
+
+    function startTour() {
+      tourIndex = 0;
+      tourCard.hidden = false;
+      showTourStep();
+    }
+    function showTourStep() {
+      var step = tourSteps[tourIndex];
+      if (!step) { endTour(); return; }
+      tourStep.textContent = 'Шаг ' + (tourIndex + 1) + ' из ' + tourSteps.length;
+      tourTitle.textContent = step.title;
+      tourText.textContent = step.text;
+      tourNext.textContent = (tourIndex === tourSteps.length - 1) ? 'Понятно, начать' : 'Дальше →';
+      var target = document.querySelector(step.selector);
+      if (target) {
+        target.scrollIntoView({ behavior: prefersReduce ? 'auto' : 'smooth', block: 'center' });
+        // Открыть первое дело при шаге 3
+        if (step.selector === '#case-001') {
+          var det = target.querySelector('details');
+          if (det) det.open = true;
+        }
+      }
+    }
+    function endTour() {
+      tourCard.hidden = true;
+      storageSet('tourSeen', '1');
+    }
+    if (tourNext) {
+      tourNext.addEventListener('click', function() {
+        if (tourIndex < tourSteps.length - 1) {
+          tourIndex++;
+          showTourStep();
+        } else {
+          endTour();
+        }
+      });
+    }
+    if (tourSkip) tourSkip.addEventListener('click', endTour);
+    if (tourSkipIcon) tourSkipIcon.addEventListener('click', endTour);
+
+    // Запуск тура на первом визите
+    if (!storageGet('tourSeen') && !prefersReduce) {
+      setTimeout(startTour, 800);
+    }
+
+    /* ===== REVEAL ===== */
+    if (!prefersReduce && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+      document.querySelectorAll('[data-reveal]').forEach(function(el) { io.observe(el); });
+    } else {
+      document.querySelectorAll('[data-reveal]').forEach(function(el) { el.classList.add('is-in'); });
+    }
+  });
+  </script>
+</body>
+</html>
